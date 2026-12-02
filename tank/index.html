@@ -1370,6 +1370,12 @@ function lockNote(t) {
   const need = TIERS.find(x => x.id === TIERS.find(y => y.id === t.tier).need);
   return `🔒 ${need.name} 전차를 모두 완성하면 열려요`;
 }
+// 카드 안내: 완성한 횟수는 항상 먼저 보여 주고, 다시 조립 중이면 그 아래에 (예전: "조립 중"이 "1대 완성"을 가려서 완성한 전차가 미완성처럼 보였음)
+function buildNote(t, n) {
+  const again = n ? '다시 ' : '';
+  const tag = t.id === state.tank ? `🔧 지금 ${again}조립 중` : state.shelf[t.id] ? `🔧 ${again}조립하다 멈춤 · 부품 ${state.shelf[t.id].attached.length}개` : '';
+  return n ? `✅ ${n}대 완성${tag ? '<br>' + tag : ' · 다시 만들기'}` : tag || '⭐ 아직 안 만든 전차';
+}
 function renderSelect() {
   const list = $('#tank-list'); list.innerHTML = '';
   const fresh = newTanks();
@@ -1381,7 +1387,7 @@ function renderSelect() {
     card.className = 'tank-card' + (t.ready && open ? '' : ' locked') + (pendingTank === t.id ? ' selected' : '');
     card.innerHTML = `<div class="thumb">${THUMBS[t.id] || THUMBS.generic}</div><h2>${t.name}</h2>
       <div class="desc">${tierName} · ${t.country} · ${t.year}년${t.nick ? ' · ' + t.nick : ''}</div>
-      <div class="note">${!open ? lockNote(t) : !t.ready ? '모델 준비 중' : t.id === state.tank ? '🔧 지금 조립 중' : state.shelf[t.id] ? `🔧 조립하다 멈춤 · 부품 ${state.shelf[t.id].attached.length}개` : n ? `✅ ${n}대 완성 · 다시 만들기` : '⭐ 아직 안 만든 전차'}</div>`;
+      <div class="note">${!open ? lockNote(t) : !t.ready ? '모델 준비 중' : buildNote(t, n)}</div>`;
     card.disabled = !(t.ready && open);
     card.addEventListener('click', () => { pendingTank = t.id; renderSelect(); });
     list.appendChild(card);
