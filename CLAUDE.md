@@ -15,7 +15,7 @@ GitHub Pages로 배포: https://lprince98.github.io/3D_Scheduler_toSon/ (푸시 
 ## 반드시 지킬 것
 
 - **서비스워커 VERSION 올리기**: 앱 파일을 고치면 그 폴더의 `sw.js`의 `VERSION`을 올린다. 안 올리면 태블릿이 옛 파일을 계속 쓴다.
-  현재: `monster3d-v17`, `tank-v4.12`, `dino3d-v1.3`. 세 앱 모두 network-first + `cache: 'no-cache'`.
+  현재: `monster3d-v17`, `tank-v4.13`, `dino3d-v1.3`. 세 앱 모두 network-first + `cache: 'no-cache'`.
 - **저장 공간 분리**: 세 앱이 같은 사이트(origin)라 localStorage를 함께 쓴다. 키는 `monsterPlanner3D`, `tankPlanner`, `dinoPlanner`(+IndexedDB `dinoPlannerVoice`). "모든 데이터 지우기"는 **자기 키만** 지워야 한다.
 - **공룡 아이 화면에는 글자 없음**: 그림·소리(음성 합성·부모 녹음)·손가락 안내만. 글자는 부모 모드에서만.
 - **부모 기능은 비밀번호(6자리) 뒤에**: 세 앱 모두 부모 모드 PIN. 공룡은 왼쪽 위 자물쇠 버튼(길게 누르기 아님 — 태블릿에서 안 됐음).
@@ -34,7 +34,7 @@ GitHub Pages로 배포: https://lprince98.github.io/3D_Scheduler_toSon/ (푸시 
 
 ### tank/ (ES 모듈)
 - `index.html` + `three.module.js`, `three.core.js`. 전차마다 부품 44개(`PZ4_PARTS`, `T34_PARTS`, `M4_PARTS`), 전차별 포탑 자리·포구·마킹은 `TANK_LAYOUT`, 단계 1~4, 마감 `FINISH_STEPS`.
-- 해금(`tierUnlocked`): 열린 등급 안의 전차는 모두 고를 수 있고, 한 등급을 모두 완성하면 다음 등급. 부품을 추가·이동하면 포탑 360° 회전 중 겹침을 확인할 것.
+- 해금(`tierUnlocked`): 열린 등급 안의 전차는 모두 고를 수 있고, 한 등급을 모두 완성하면 다음 등급. 전차를 바꾸면 하던 조립은 `shelf`에 보관 → 다시 고르면 이어서. 부품을 추가·이동하면 포탑 360° 회전 중 겹침을 확인할 것.
 - 단계는 `syncStage()`가 누적 진행으로 계산(다음 부품의 단계, 다 붙이면 4). 주간 판정 없음. 완성 검수 → `build.status = 'ceremony'` → `startCeremonySoon()`.
 - 오늘 미션 `missions.items`, 지난 날 `history[날짜]`. 날짜 바뀜은 `ensureToday()`.
 - 화면 위 빈 상자는 `pointer-events: none`이어야 캔버스 드래그 회전이 된다 (`#stage-area`, `.stage-hole`, `#cere-bottom`).
